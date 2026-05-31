@@ -1,0 +1,16 @@
+{
+    "name": "marko/invoice-project",
+    "description": "Local invoice processing tool",
+    "autoload": {
+        "psr-4": {
+            "Invoice\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Marko Breb",
+            "email": "breberinam@gmail.com"
+        }
+    ],
+    "require": {}
+}
