@@ -8,8 +8,11 @@ class ProductCodeService
 
     private array $missingProducts = [];
 
-    public function __construct(string $filePath)
+    private ProductAliasService $aliasService;
+
+    public function __construct(string $filePath, productAliasService $aliasService)
     {
+        $this->aliasService = $aliasService;
         $data = json_decode(
             file_get_contents($filePath),
             true
@@ -22,9 +25,16 @@ class ProductCodeService
 
     public function getCode(string $productName): string
     {
-        $normalized = $this->normalize($productName);
+        $productName = $this->aliasService->resolve(
+            $productName
+        );
+
+        $normalized = $this->normalize(
+            $productName
+        );
 
         if (!isset($this->codes[$normalized])) {
+
             $this->missingProducts[$productName] = true;
 
             return '';

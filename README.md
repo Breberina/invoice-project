@@ -175,3 +175,274 @@ invoice-project/
 │
 └── README.md
 ```
+# Supplier Invoice Import
+
+## Overview
+
+This tool is used for importing supplier fiscal receipts from the Serbian Tax Administration (SUF) and generating a monthly report that can be copied directly into Google Sheets.
+
+---
+
+# 1. Scan the Fiscal Receipt
+
+For every supplier fiscal receipt you first need to obtain the **SUF URL**.
+
+## Option 1 (Recommended)
+
+1. Open the camera on your mobile phone.
+2. Scan the QR code printed on the fiscal receipt.
+3. Open the generated SUF link.
+4. Save the URL (Draft e-mail, Notes, etc.).
+
+Repeat this for every supplier receipt.
+
+---
+
+## Option 2 (If the QR code cannot be scanned)
+
+Open:
+
+https://suf.purs.gov.rs/verify/
+
+Enter the receipt information:
+
+- PFR Number
+- PFR Date/Time
+- Other required information
+
+After the receipt is displayed:
+
+1. Click **Print**.
+2. Scan the QR code displayed on the printed preview.
+3. Save the generated URL.
+
+---
+
+# 2. Import Receipts
+
+Open:
+
+```
+supplier-import.php
+```
+
+For each saved URL:
+
+1. Paste the SUF URL.
+2. Click **Import**.
+3. Wait until the receipt is successfully imported.
+
+The application automatically stores every receipt in:
+
+```
+storage/supplier-invoices/YYYY-MM/
+```
+
+Example:
+
+```
+storage/supplier-invoices/2026-05/
+```
+
+Receipts are automatically grouped by the month of the fiscal receipt.
+
+---
+
+# 3. Generate Monthly Report
+
+Open:
+
+```
+supplier-report.php
+```
+
+The report displays receipts for the current month by default.
+
+If you need another month, specify it manually.
+
+Example:
+
+```
+2026-05
+```
+
+After the report is generated:
+
+- Click **Copy for Google Sheets**
+- Paste the result into Google Sheets
+
+---
+
+# 4. Final Verification
+
+Before submitting the monthly report, always verify:
+
+- Number of imported receipts
+- Number of items
+- Total amount
+- Total tax base
+- Total VAT
+
+The generated report **must match the supplier fiscal receipts for that month**.
+
+---
+
+# Current Version
+
+Current version requires:
+
+- Manual QR code scanning
+- Manual URL collection
+- Manual receipt import
+
+Future versions will include:
+
+- Automatic QR extraction from PDF files
+- Automatic PDF import
+- Improved product matching
+- Additional validation and reporting features
+---
+
+# Uputstvo za korisnike (bez tehničkog znanja)
+
+Ovo uputstvo je namenjeno korisnicima koji koriste alat za pripremu mesečnih izveštaja.
+
+## 1. Prodaja
+
+Na početku svakog meseca potrebno je preuzeti JSON fajl iz fiskalne kase.
+
+Fajl preimenovati u format:
+
+```text
+sales-YYYY-MM.json
+```
+
+Primer:
+
+```text
+sales-2026-05.json
+```
+
+Zatim ga kopirati u folder:
+
+```text
+storage/sales/
+```
+
+Nakon toga otvoriti:
+
+```text
+http://localhost:8000
+```
+
+Ako je potrebno otvoriti drugi mesec:
+
+```text
+http://localhost:8000?month=2026-05
+```
+
+Kopirati tabelu u Google Sheets.
+
+---
+
+## 2. Dobavljački računi
+
+Za svaki dobavljački fiskalni račun potrebno je sačuvati SUF link.
+
+Ako QR kod može da se očita:
+
+- skenirati QR kod telefonom
+- otvoriti link
+- sačuvati URL
+
+Ako QR kod ne može da se očita:
+
+Otvoriti:
+
+https://suf.purs.gov.rs/verify/
+
+Uneti podatke sa fiskalnog računa.
+
+Nakon uspešne provere:
+
+- otvoriti prikaz računa
+- kliknuti **Štampa**
+- skenirati QR kod koji se nalazi na stranici za štampu
+- sačuvati URL
+
+---
+
+## 3. Import dobavljačkih računa
+
+Otvoriti:
+
+```text
+http://localhost:8000/supplier-import.php
+```
+
+Za svaki sačuvani URL:
+
+- nalepiti URL
+- kliknuti **Import**
+
+Računi će automatski biti sačuvani u odgovarajući mesečni folder.
+
+Primer:
+
+```text
+storage/supplier-invoices/2026-05/
+```
+
+---
+
+## 4. Generisanje izveštaja
+
+Otvoriti:
+
+```text
+http://localhost:8000/supplier-report.php
+```
+
+Po podrazumevanim podešavanjima prikazuje se izveštaj za tekući mesec.
+
+Ako želite drugi mesec:
+
+```text
+http://localhost:8000/supplier-report.php?month=2026-05
+```
+
+Kliknuti:
+
+```text
+Copy for Google Sheets
+```
+
+i nalepiti podatke u Google Sheets.
+
+---
+
+## 5. Obavezna završna kontrola
+
+Pre nego što se izveštaj pošalje knjigovođi potrebno je proveriti:
+
+- da su svi računi importovani
+- da broj računa odgovara originalnim računima
+- da ukupan promet odgovara zbiru svih računa
+- da se osnovica slaže
+- da se PDV slaže
+- da nema proizvoda bez šifre
+
+Tek nakon ove provere izveštaj je spreman za korišćenje.
+
+---
+
+# Plan za narednu verziju
+
+Planirane funkcionalnosti:
+
+- automatsko čitanje QR koda iz PDF računa
+- automatski import PDF računa
+- automatsko prepoznavanje proizvoda
+- godišnji izveštaji
+- napredna pretraga po mesecima
+- dodatne kontrole ispravnosti podataka

@@ -7,17 +7,30 @@ ini_set('display_startup_errors', '1');
 require __DIR__ . '/../vendor/autoload.php';
 
 use Invoice\Parsers\SalesJsonParser;
+use Invoice\Services\ProductAliasService;
 use Invoice\Services\ProductCodeService;
 use Invoice\Services\GoogleSheetsExportService;
 
 $parser = new SalesJsonParser();
 
-$invoices = $parser->parse(
-        __DIR__ . '/../storage/sales/sales.json'
+
+$month = $_GET['month'] ?? date('Y-m');
+
+$salesFile = __DIR__ . '/../storage/sales/sales-' . $month . '.json';
+
+if (!file_exists($salesFile)) {
+    die('Sales file not found: ' . htmlspecialchars($salesFile) . 'Dodajte ?month=2026-01 npr http://localhost:8000/?month=2026-06' );
+}
+
+$invoices = $parser->parse($salesFile);
+
+$aliasService = new ProductAliasService(
+        __DIR__ . '/../storage/product-aliases.json'
 );
 
 $productCodeService = new ProductCodeService(
-        __DIR__ . '/../storage/product-codes.json'
+        __DIR__ . '/../storage/product-codes.json',
+        $aliasService
 );
 
 $exportService = new GoogleSheetsExportService();
