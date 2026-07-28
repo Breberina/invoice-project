@@ -27,6 +27,13 @@ class GoogleSheetsExportService
                         $note = 'Faktura';
                         break;
                     }
+
+                    if (($payment['Type'] ?? '') === 'Друго безготовинско плаћање') {
+                        $note = 'Posta';
+                        break;
+                    }
+
+
                 }
             ?>
             <table border="1" cellspacing="0" cellpadding="4">

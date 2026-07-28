@@ -43,12 +43,10 @@ class SupplierGoogleSheetsExportService
 
                 $rb = 1;
                 $invoiceTotal = 0;
+                $invoiceTaxBase = 0;
+                $invoiceTax = 0;
 
                 foreach ($invoice['items'] as $item) {
-
-                    $invoiceTotal = 0;
-                    $invoiceTaxBase = 0;
-                    $invoiceTax = 0;
 
                     $invoiceTotal += $item['total'];
                     $invoiceTaxBase += $item['taxBaseAmount'];
@@ -58,7 +56,7 @@ class SupplierGoogleSheetsExportService
                     $monthlyTaxBase += $item['taxBaseAmount'];
                     $monthlyTax += $item['vatAmount'];
 
-                    $invoiceTotal += $item['total'];
+                    //$invoiceTotal += $item['total'];
 
                     ?>
 
